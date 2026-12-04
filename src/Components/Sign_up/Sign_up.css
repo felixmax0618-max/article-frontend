@@ -1,0 +1,336 @@
+/* 전역 리셋 및 폰트 설정 */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg-dark: #07090f;
+  --card-bg: rgba(17, 22, 37, 0.72);
+  --card-border: rgba(255, 255, 255, 0.09);
+  --input-bg: rgba(9, 13, 24, 0.78);
+  --input-border: rgba(148, 163, 184, 0.2);
+  --text-primary: #f8fafc;
+  --text-muted: #94a3b8;
+  --accent-start: #6366f1;
+  --accent-mid: #8b5cf6;
+  --accent-end: #06b6d4;
+  --glow-color: rgba(99, 102, 241, 0.45);
+  --transition-smooth: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Noto Sans KR", sans-serif;
+  background-color: var(--bg-dark);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* 전체 페이지 배경 및 앰비언트 오로라 광원 */
+.signup-page {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(
+      circle at 15% 20%,
+      rgba(99, 102, 241, 0.18) 0%,
+      transparent 42%
+    ),
+    radial-gradient(
+      circle at 85% 75%,
+      rgba(6, 182, 212, 0.14) 0%,
+      transparent 45%
+    ),
+    radial-gradient(
+      circle at 50% 50%,
+      rgba(139, 92, 246, 0.08) 0%,
+      transparent 60%
+    ),
+    var(--bg-dark);
+}
+
+/* 미세한 그리드 패턴 오버레이 */
+.signup-page::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse at center, black 35%, transparent 82%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* 중앙 카드 컨테이너 */
+.auth-container {
+
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 430px;
+  margin: auto;
+  padding: 44px 38px;
+  border-radius: 24px;
+  background: var(--card-bg);
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  border: 1px solid var(--card-border);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.65),
+    0 0 0 1px rgba(255, 255, 255, 0.04) inset,
+    0 0 80px -20px var(--glow-color);
+  animation: cardEntrance 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+  margin-top: 15vh;
+}
+
+/* 상단 하이라이트 라인 */
+.auth-container::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 12%;
+  right: 12%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(139, 92, 246, 0.75),
+    rgba(6, 182, 212, 0.75),
+    transparent
+  );
+}
+
+@keyframes cardEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* 타이틀 */
+.auth-title {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  margin-bottom: 8px;
+  background: linear-gradient(135deg, #ffffff 15%, #cbd5e1 65%, #a5b4fc 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* 서브타이틀 & 링크 */
+.auth-subtitle {
+  font-size: 0.925rem;
+  color: var(--text-muted);
+  margin-bottom: 30px;
+}
+
+.auth-subtitle a {
+  position: relative;
+  color: #a5b4fc;
+  text-decoration: none;
+  font-weight: 500;
+  transition: var(--transition-smooth);
+}
+
+.auth-subtitle a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1.5px;
+  background: linear-gradient(90deg, var(--accent-start), var(--accent-end));
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.auth-subtitle a:hover {
+  color: #e0e7ff;
+}
+
+.auth-subtitle a:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* 폼 레이아웃 */
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.form-group {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 입력 필드 */
+.form-input {
+  width: 100%;
+  height: 50px;
+  padding: 0 16px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  color: var(--text-primary);
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  border-radius: 13px;
+  outline: none;
+  transition: var(--transition-smooth);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25) inset;
+}
+
+.form-input::placeholder {
+  color: rgba(148, 163, 184, 0.58);
+  transition: var(--transition-smooth);
+}
+
+.form-input:hover {
+  border-color: rgba(148, 163, 184, 0.42);
+  background: rgba(13, 18, 33, 0.9);
+}
+
+.form-input:focus {
+  border-color: #818cf8;
+  background: rgba(15, 21, 38, 0.96);
+  box-shadow:
+    0 0 0 4px rgba(99, 102, 241, 0.18),
+    0 10px 24px -12px rgba(99, 102, 241, 0.5);
+  transform: translateY(-1px);
+}
+
+.form-input:focus::placeholder {
+  opacity: 0.4;
+  transform: translateX(4px);
+}
+
+/* 크롬 자동완성 배경색 파랗게 변하는 현상 방지 */
+.form-input:-webkit-autofill,
+.form-input:-webkit-autofill:hover,
+.form-input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--text-primary);
+  -webkit-box-shadow: 0 0 0 1000px #0d1324 inset;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+/* 버튼 영역 */
+.form-actions {
+  margin-top: 8px;
+}
+
+/* 기본(비활성) 제출 버튼 */
+.submit-btn {
+  position: relative;
+  width: 100%;
+  height: 52px;
+  border: none;
+  border-radius: 14px;
+  font-size: 0.98rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: rgba(226, 232, 240, 0.45);
+  background: rgba(30, 41, 59, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  cursor: not-allowed;
+  overflow: hidden;
+  transition: var(--transition-smooth);
+}
+
+/* 입력이 모두 채워졌을 때 (.is-ready) */
+.submit-btn.is-ready {
+  color: #ffffff;
+  background: linear-gradient(
+    135deg,
+    var(--accent-start) 0%,
+    var(--accent-mid) 52%,
+    var(--accent-end) 100%
+  );
+  background-size: 180% 180%;
+  border-color: rgba(255, 255, 255, 0.22);
+  cursor: pointer;
+  box-shadow:
+    0 10px 26px -6px rgba(99, 102, 241, 0.6),
+    0 0 0 1px rgba(255, 255, 255, 0.12) inset;
+  animation: gradientShift 5s ease infinite;
+}
+
+/* 빛이 스쳐 지나가는 샤인 효과 */
+.submit-btn.is-ready::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.28),
+    transparent
+  );
+  transform: skewX(-22deg);
+  transition: left 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.submit-btn.is-ready:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 16px 34px -6px rgba(99, 102, 241, 0.72),
+    0 0 24px rgba(6, 182, 212, 0.28);
+}
+
+.submit-btn.is-ready:hover::before {
+  left: 130%;
+}
+
+.submit-btn.is-ready:active {
+  transform: translateY(0) scale(0.988);
+  box-shadow: 0 6px 16px -4px rgba(99, 102, 241, 0.55);
+}
+
+@keyframes gradientShift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* 모바일 반응형 */
+@media (max-width: 480px) {
+  .auth-container {
+    margin: 24px 16px;
+    padding: 32px 24px;
+    border-radius: 20px;
+  }
+
+  .auth-title {
+    font-size: 1.7rem;
+  }
+
+  .form-input,
+  .submit-btn {
+    height: 48px;
+  }
+}
